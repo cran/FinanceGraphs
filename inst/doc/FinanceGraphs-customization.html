@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>FinanceGraphs-Customization</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">FinanceGraphs-Customization</h1>
+
+
+
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">suppressPackageStartupMessages</span>(<span class="fu">require</span>(dplyr))</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">suppressPackageStartupMessages</span>(<span class="fu">require</span>(data.table))</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">suppressPackageStartupMessages</span>(<span class="fu">require</span>(ggplot2))</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="fu">suppressPackageStartupMessages</span>(<span class="fu">require</span>(FinanceGraphs))</span></code></pre></div>
+<div id="overview-of-aesthetics-organization" class="section level1">
+<h1>Overview of Aesthetics Organization</h1>
+<p>Managing a consistent look across graphs is not easy, as there are so
+many parameters that are possible to change. <a href="https://ggplot2.tidyverse.org/">ggplot2</a> does a great job
+allowing every detail to be customized, especially with the use of
+themes. However, adding all those customizations are burdensome, and
+ad-hoc changes to them can involve a great deal of programming. Ideally,
+we would like to keep our favorite looks in one place with an easy
+ability to change just a few pieces in an ad-hoc manner.</p>
+<p>The functions in the package attempt to ease that burden with a
+<em>middle layer</em> of named aesthetic groups. Aesthetics can be
+managed just like any other data, so internal to the package is a
+<code>data.table</code> with the following character columns, plus a few
+others:</p>
+<table>
+<colgroup>
+<col width="24%" />
+<col width="75%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Column</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Category</td>
+<td align="left">An “aesthetic set” key grouping together various
+subparts of a graph.</td>
+</tr>
+<tr class="even">
+<td align="left">(Ordering) Variable</td>
+<td align="left">Any string that can sorted to keep the aesthetics in a
+desired order</td>
+</tr>
+<tr class="odd">
+<td align="left">Type</td>
+<td align="left">The type of aesthetic (e.g. color, size, symbol,
+etc)</td>
+</tr>
+<tr class="even">
+<td align="left">Value</td>
+<td align="left">The actual aesthetic to be used. If a number, then each
+function casts appropriately</td>
+</tr>
+<tr class="odd">
+<td align="left">used</td>
+<td align="left">Where the function is used</td>
+</tr>
+</tbody>
+</table>
+<p>Each FinanceGraphs function has internal aesthetic names (and
+defaults) that a user can modify, either persistently or temporarily.
+For example, the basic set of colors for categories is
+<code>&quot;lines&quot;</code>, which are the line colors for
+<code>fgts_dygraph()</code> or the category colors for
+<code>fg_scatplot</code>.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">fg_get_aes</span>(<span class="st">&quot;lines&quot;</span>, <span class="at">n_max=</span><span class="dv">6</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="co">#&gt;    category variable  type     value const used                     helpstr</span></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; 1:    lines      D01 color     black        all Low cardinality line colors</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt; 2:    lines      D02 color       red        all Low cardinality line colors</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt; 3:    lines      D03 color      blue        all Low cardinality line colors</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; 4:    lines      D04 color darkgreen        all Low cardinality line colors</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; 5:    lines      D05 color    orange        all Low cardinality line colors</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt; 6:    lines      D06 color      gray        all Low cardinality line colors</span></span></code></pre></div>
+<p>Changing the look of graphs is as easy as changing the values in that
+internal dataset. In some cases (e.g. in <code>fg_scatplot()</code>) a
+user can make an entire new aesthetic set with a new (unique) name and
+directly specify it in the function call. The package keeps those
+changes persistently (by default), so each users’ preferences should
+only need to be specified once.</p>
+</div>
+<div id="getting-current-aesthetics" class="section level1">
+<h1>Getting current aesthetics</h1>
+<p>There are two ways to get the aesthetic sets for every graph in the
+package:</p>
+<ul>
+<li>Call the function <code>fg_print_aes_list()</code> with the name of
+a function as an argument</li>
+<li>Call the function <code>fg_verbose()</code> to turn on logging of
+what aesthetic sets are called for any given graph generated.</li>
+</ul>
+<p>For example, here are the a few aesthetic sets for
+<code>fg_eventStudy()</code>. This function just produces a summary, so
+for example there are actually 14 different line colors in
+<code>&quot;lines&quot;</code>.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">fg_print_aes_list</span>(<span class="st">&quot;fg_eventStudy&quot;</span>))</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; |category    |helpstr                     |default   |  N|</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt; |:-----------|:---------------------------|:---------|--:|</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt; |lines       |Low cardinality line colors |black     | 14|</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt; |espath_fill |Fitline fill color          |#C2DF23FF |  1|</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt; |espath_gp   |Brewer colors if used       |seq,BuGn  |  1|</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt; |espath_line |fitline color               |#433E85FF |  1|</span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt; |espath_lm   |Fit line color              |black     |  1|</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt; |espath_ls   |Line styles per event       |84        |  9|</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt; |espath_x    |Scatterplot x color         |gray      |  1|</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt; |espath_y    |Scatterplot y color         |darkgreen |  1|</span></span></code></pre></div>
+<p>Each set can have multiple rows, as in</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">fg_get_aes</span>(<span class="st">&quot;espath_ls&quot;</span>, <span class="at">n_max=</span><span class="dv">6</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt;     category variable      type value const          used               helpstr</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt; 1: espath_ls      L01 linestyle    84       fg_eventStudy Line styles per event</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt; 2: espath_ls      L02 linestyle  8282       fg_eventStudy Line styles per event</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; 3: espath_ls      L03 linestyle  8484       fg_eventStudy Line styles per event</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt; 4: espath_ls      L04 linestyle    22       fg_eventStudy Line styles per event</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt; 5: espath_ls      L05 linestyle    24       fg_eventStudy Line styles per event</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt; 6: espath_ls      L06 linestyle  4242       fg_eventStudy Line styles per event</span></span></code></pre></div>
+<p>These correspond directly to <a href="https://ggplot2.tidyverse.org">ggplot2</a> aesthetics, such as the
+linetypes in <a href="https://ggplot2.tidyverse.org/reference/aes_linetype_size_shape.html#linetype">linetypes</a>.
+Some other notes:</p>
+<ul>
+<li>Each value is a character column, but is coerced as necessary in
+each function.<br />
+</li>
+<li>In the cases of sizes, the values are multiples of the function
+parameters <code>psize</code> and <code>tsize</code>. So, a text size
+value of <code>&quot;6&quot;</code> gets converted to <code>tsize * 6</code> in
+each function.</li>
+<li>The <code>&quot;variable&quot;</code> column tells the functions to use
+<code>&quot;L01&quot;</code> first, <code>&quot;L02&quot;</code> second, etc. As long as the
+key is sortable, consistent and correct values should be used.</li>
+<li>In the case of category overload, most functions have “color switch”
+parameters beyond which colors are “brewed” scales which are infinitely
+(but not wisely) expandable. In this case, the value is
+<code>&quot;seq,&lt;colorset&gt;&quot;</code> which generates colors from a <a href="https://colorbrewer2.org/#type=sequential&amp;scheme=BuGn&amp;n=3">Colorbrewer</a>
+color set.</li>
+<li>Colors can be color names or Hex color codes.</li>
+</ul>
+<p>Colors in particular may be examined using the
+<code>fg_display_colors()</code> function as in</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">fg_display_colors</span>(<span class="st">&quot;lines&quot;</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+<div id="adding-or-customizing-aesthetics" class="section level1">
+<h1>Adding or customizing aesthetics</h1>
+<p>Any of the default aethetic sets can be customized across calls to
+the functions and invocations of the package using
+<code>fg_update_aes()</code> New aesthetics sets can also be added for
+those functions (e.g. <code>fg_scatplot()</code>) where different
+aesthetic sets can be specified at runtime.</p>
+<p>Modifying or adding aesthetics sets is done by creating (or copying
+and editing) a <code>data.frame</code> obtained from
+<code>fg_get_aes()</code> As a simple example, suppose we have three
+related classes of assets, one of which we wish to highlight and the
+others are related, but less important. Here is how the default colors
+would look:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>onedt <span class="ot">&lt;-</span> <span class="cf">function</span>(offset,category) { <span class="fu">data.table</span>(<span class="at">x=</span><span class="fu">seq</span>(<span class="dv">1</span>,<span class="dv">10</span>),<span class="at">y=</span><span class="fu">seq</span>(<span class="dv">1</span>,<span class="dv">10</span>)<span class="sc">-</span>offset,<span class="at">id=</span><span class="fu">rep</span>(category,<span class="dv">10</span>))}</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>exampledta <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">onedt</span>(<span class="dv">0</span>,<span class="st">&quot;A&quot;</span>),<span class="fu">onedt</span>(<span class="dv">1</span>,<span class="st">&quot;B&quot;</span>),<span class="fu">onedt</span>(<span class="dv">2</span>,<span class="st">&quot;C&quot;</span>))</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="fu">fg_scatplot</span>(exampledta,<span class="st">&quot;y ~ x + color:id&quot;</span>,<span class="at">title=</span><span class="st">&quot;default&quot;</span>,<span class="at">psize=</span><span class="dv">6</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<div id="customizing-default-aesthetics" class="section level2">
+<h2>Customizing default aesthetics</h2>
+<p>The procedure for changing those colors is as follows:</p>
+<ol style="list-style-type: decimal">
+<li>Get an example <code>data.frame</code> using
+<code>fg_get_aes()</code></li>
+<li>Modify the values you want to change in the <code>value</code>
+column</li>
+<li>Update the persistent package data using
+<code>fg_update_aes()</code></li>
+</ol>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">head</span>(oldcolors <span class="ot">&lt;-</span> <span class="fu">fg_get_aes</span>(<span class="st">&quot;lines&quot;</span>),<span class="dv">3</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="co">#&gt;    category variable  type value const used                     helpstr</span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt; 1:    lines      D01 color black        all Low cardinality line colors</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; 2:    lines      D02 color   red        all Low cardinality line colors</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; 3:    lines      D03 color  blue        all Low cardinality line colors</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>oldcolors[<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>),<span class="st">&quot;value&quot;</span>] <span class="ot">&lt;-</span> <span class="fu">alpha</span>(<span class="st">&quot;blue&quot;</span>, <span class="fu">c</span>(<span class="dv">1</span>,<span class="fl">0.6</span>,<span class="fl">0.3</span>))</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co"># Note that we still keep &quot;category&quot; as &quot;lines&quot;.  To add a new set, use a different name.</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="fu">fg_update_aes</span>( oldcolors )</span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt; Saved aesthetic updates to C:\Users\DFH\AppData\Local/R/cache/R/FinanceGraphs/fg_aes.RD</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="fu">fg_display_colors</span>(<span class="st">&quot;lines&quot;</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">fg_scatplot</span>(exampledta,<span class="st">&quot;y ~ x + color:id&quot;</span>,<span class="at">title=</span><span class="st">&quot;default&quot;</span>,<span class="at">psize=</span><span class="dv">6</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+<div id="adding-new-aesthetics" class="section level2">
+<h2>Adding new aesthetics</h2>
+<p>To create our own aesthetics, we use the same procedure, but adding
+our own <code>&quot;category&quot;</code>:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>oldcolors[<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>),<span class="st">&quot;value&quot;</span>] <span class="ot">&lt;-</span> <span class="fu">alpha</span>(<span class="st">&quot;red&quot;</span>, <span class="fu">c</span>(<span class="dv">1</span>,<span class="fl">0.6</span>,<span class="fl">0.3</span>))</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>oldcolors[<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>),<span class="st">&quot;category&quot;</span>] <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="st">&quot;MyNewColors&quot;</span>,<span class="dv">3</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="fu">fg_update_aes</span>( oldcolors )</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co">#&gt; Saved aesthetic updates to C:\Users\DFH\AppData\Local/R/cache/R/FinanceGraphs/fg_aes.RD</span></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="fu">fg_scatplot</span>(exampledta,<span class="st">&quot;y ~ x + color:id,MyNewColors&quot;</span>,<span class="at">title=</span><span class="st">&quot;with new colors&quot;</span>,<span class="at">psize=</span><span class="dv">6</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+</div>
+<div id="themes" class="section level1">
+<h1>Themes</h1>
+<p>Themes are the <a href="https://ggplot2.tidyverse.org">ggplot2</a>
+way of proscribing every single aesthetic detail in a graph. This
+package uses a default theme derived from <code>theme_bw()</code>, but
+it is quite easy to create or modify, and more importantly
+<strong>save</strong>, a custom theme for future use.</p>
+<p>To do so, just call <code>fg_replace_theme()</code> as in the
+following example:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">fg_replace_theme</span>(<span class="fu">theme_dark</span>())</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="co">#&gt; Saved Default Theme to C:\Users\DFH\AppData\Local/R/cache/R/FinanceGraphs/fg_theme.RD</span></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="fu">fg_scatplot</span>(exampledta,<span class="st">&quot;y ~ x + color:id,MyNewColors&quot;</span>,<span class="at">title=</span><span class="st">&quot;New Theme, New Colors&quot;</span>,<span class="at">psize=</span><span class="dv">6</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+<div id="persistence" class="section level1">
+<h1>Persistence</h1>
+<div id="saved-aesthetics-themes-and-dates-of-interest-persist" class="section level2">
+<h2>Saved Aesthetics, themes and dates of interest persist</h2>
+<p>This package manages aesthetic changes for you by caching the current
+aesthetic sets, themes, and dates of interest in local files, which are
+then loaded on package invocation. If you <strong>don’t</strong> want
+save changes, then call <code>fg_update_aes()</code> and
+<code>fg_replace_theme()</code> with <code>persist=FALSE</code>
+parameters.</p>
+<p>To reset all parameters back to the package defaults, run
+<code>fg_reset_to_default_state()</code></p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">fg_reset_to_default_state</span>(<span class="st">&quot;all&quot;</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="co">#&gt; Removing dates file and reverting to defaults of package</span></span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="co">#&gt; Removing Aesthetics file and reverting to defaults of package</span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt; Removing User-made Themes and reverting to defaults of package</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; Removing cache Directory</span></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt; fg_reset_to_default_state(all) completed</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="fu">fg_scatplot</span>(exampledta,<span class="st">&quot;y ~ x + color:id&quot;</span>,<span class="at">title=</span><span class="st">&quot;Back to old colors&quot;</span>,<span class="at">psize=</span><span class="dv">6</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
