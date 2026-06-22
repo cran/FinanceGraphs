@@ -217,7 +217,7 @@ coalesce_DT<-function(DT1,DT2) { # Adds columns as necessary, either row by row 
 
 
 coalesce_DT_byentry<-function(DT1,DT2) { # Adds columns as necessary, either row by row or single row
-  `.` <- jrep <- NULL
+  `.` <- jrep <- y <- NULL
   if (!(nrow(DT2)==1 | nrow(DT1)==nrow(DT2))) {
     stop("coalesce_DT_byentry incompatible sizes, either DT2 must be 1 row or nrow(DT1) rows")
   }
@@ -227,7 +227,11 @@ coalesce_DT_byentry<-function(DT1,DT2) { # Adds columns as necessary, either row
   DTfinalcols <- setdiff(union(DT1cols,DT2cols),c("jrep"))
   DT1copy <- data.table::copy(DT1)
   DT3 <-  data.table::merge.data.table(DT1copy[,let(jrep=seq(1,nrow(DT2)))],DT2[,let(jrep=.I)],by=c("jrep"))
-  DT3 <- DT3[,(DTcommoncols):=lapply(DTcommoncols, \(x) data.table::fcoalesce(.SD[[paste0(x,".x")]],.SD[[paste0(x,".y")]])), by=.(jrep)] # Common columns
+  # new 6/7/26: Date can come in many forms
+  DT3 <- DT3[,(DTcommoncols):=lapply(DTcommoncols,  function(x) {
+    y <- .SD[[paste0(x,".y")]]
+    storage.mode(y) <- storage.mode(.SD[[paste0(x,".x")]])
+    data.table::fcoalesce(.SD[[paste0(x,".x")]],y) } ), by=.(jrep)] # Common columns
   DT3 <- DT3[,.SD,.SDcols=DTfinalcols]
   return(DT3[])
 }
@@ -308,7 +312,7 @@ form_breakset <- function(alldts,breaks,dropset="") {
   dtlimits <- range(alldts)
   if (is.character(breaks) && nrow( bktmp <- fg_get_dates_of_interest(breaks,totoday=dtlimits[2]) )>0 ) {
     break_set <- bktmp[END_DT_ENTRY>=dtlimits[1],.(BEG_DT_ENTRY=DT_ENTRY,END_DT_ENTRY,daysback=dtlimits[2]-DT_ENTRY,histcat=eventid)] }
-  else if (length(breaks)>1) {
+  else if (length(breaks)>0) {
     if(all(range(breaks)==c(0,1))) {
       breaks <- sort(breaks[which(breaks>0.001)])
       bks <- alldts[pmax(1,floor(length(alldts)*(1-breaks)))] |> rev()
@@ -328,7 +332,7 @@ form_breakset <- function(alldts,breaks,dropset="") {
     message_if( length(tlevels<-intersect(s(dropset),break_set$histcat))>0, "Dropping level(s) ",tlevels)
     break_set <- break_set[!data.table(histcat=s(dropset)),on=.(histcat)]
   }
-  return(break_set)
+  return(break_set[])
 }
 
 # ---------------------------------------------------------------

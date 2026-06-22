@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# FinanceGraphs
+# [FinanceGraphs](https://derekholmes0.github.io/FinanceGraphs/index.html)
 
 <!-- badges: start -->
 
@@ -9,7 +9,7 @@
 
 A flexible wrapper around [dygraphs](https://dygraphs.com/) and
 [ggplot2](https://ggplot2.tidyverse.org/) to graph and annotate
-financial time series data.  
+financial time series data.\
 The package provides several ways to add additional information to a
 simple series vs time data, including horizontal annotations (events
 highligted by lines and colored bands) and vertical annotations (key
@@ -32,7 +32,7 @@ pak::pak("derekholmes0/FinanceGraphs")
 
 The package is designed to be flexible with input data. The data can
 either be in **long** format (e.g. `date`,`series`,`value`) or **wide**
-format (`date`,`col1`,`col2`,…).  
+format (`date`,`col1`,`col2`,…).\
 The `date` column can be called anything or be anywhere in the input
 data.frame, but there must be at least one coercible column with dates
 and one numeric column. Each column after the date column is treated as
@@ -52,13 +52,15 @@ fgts_dygraph(eqtypx, title="Stock Prices", ylab="Adjusted Close")
 ```
 
 <img src="man/figures/README-simple_example1-1.png" alt="Simple Graph of a few Equity Prices" width="100%" />
-\* All of the data is displayed on the graph by default, but nost of the
-time, we want to focus on recent periods and have the option of backing
-up to all history. The `dtstartfrac` parameter shows just the last
-(1-`dtstartfrac`) percent of the data. Alternatively, a *generic date
-window* of the form “start::end” can be used in the `dtwindow`
-parameter. Each end of the window can be a full date (e.g. “2022-01-01”)
-or a relative date string (e.g. “-6m” for 6 months ago.
+
+- All of the data is displayed on the graph by default, but nost of the
+  time, we want to focus on recent periods and have the option of
+  backing up to all history. The `dtstartfrac` parameter shows just the
+  last (1-`dtstartfrac`) percent of the data. Alternatively, a *generic
+  date window* of the form “start::end” can be used in the `dtwindow`
+  parameter. Each end of the window can be a full date
+  (e.g. “2022-01-01”) or a relative date string (e.g. “-6m” for 6 months
+  ago.
 
 - One of the most appealing features of
   [dygraphs](https://dygraphs.com/) is the ability to smooth series
@@ -108,7 +110,7 @@ fgts_dygraph(toplot,title="COP REER vs Latam peers",ylab="Price",
 ## Events
 
 Annotations to a particular date or date range can be added to the graph
-using the `events` and `event_ds` parameters.  
+using the `events` and `event_ds` parameters.\
 The `events` parameter is a string with one or more (separated by
 semicolons) event specifications. The `event_ds` parameter is an
 optional data.frame with user defined events. (See Vignette for
@@ -231,8 +233,8 @@ fg_update_dates_of_interest(newdoi)
 #> NULL
 tail(fg_get_dates_of_interest("fedmoves"),2)  |> data.frame()
 #>   category eventid eventid2   DT_ENTRY END_DT_ENTRY color strokePattern  loc
-#> 1 fedmoves   F:-25     rt:4 2025-10-29   2025-10-29  <NA>          <NA> <NA>
-#> 2 fedmoves   F:-25  rt:3.75 2025-12-10   2025-12-10  <NA>          <NA> <NA>
+#> 1 fedmoves   F:-25  rt:3.75 2025-12-10   2025-12-10  <NA>          <NA> <NA>
+#> 2 fedmoves   F:-50     <NA> 2026-06-16   2026-06-16  <NA>          <NA> <NA>
 fg_reset_to_default_state("all")
 #> Removing dates file and reverting to defaults of package
 #> Removing Aesthetics file and reverting to defaults of package

@@ -87,7 +87,7 @@
 #' @param gridstyle String in `<dotted|dotted_x|dotted_y|none>` to contol grids as in `grid` option above.
 #' @param legendinside (Default: TRUE) Put all guides inside the graph.
 #' @param tformula (Default `y~x`) Formula used within `lm` or `loess` stats .
-#' @param returnregresults Return a two elemet list c(plot,regression `data.frame`). Only available for linear models, and uses the first amoung
+#' @param returnregresults Return a two element list c(plot,regression `data.frame`). Only available for linear models, and uses the first amoung
 #' options `c("color","symbol","size","alpha")` as grouping variables
 #' @param keepcols list of `indata` columns to be kept with the graph data, useful for further faceting using [ggplot2::facet_wrap()]
 #' @param meltvar (Default `"variable"`) If `indata` is melted, then this is used to create `x` and `y` categories.
@@ -229,7 +229,7 @@ fg_scatplot<-function(indata,plotform,type="scatter",datecuts=c(7,66),
     setnames(a2,grparts[coltodo=="rename"]$colnm,grparts[coltodo=="rename"]$nm)  # rename rest
     a2[,grparts[coltodo=="makenull"]$nm := "1"] # Set rest to one element factors
     # Debug only:
-    #cAssign("a2;grparts;gropts;boundbox;boundboxtype;colcounts",dbg=get("cassign",envir=the))
+    #cAssign("a2;grparts;gropts;boundbox;boundboxtype;colcounts",dbg=get("cassign",envir=the_fg))
     # SHould be able to do group reset and DTmerge rest
     # Helper functions
     use_col <- function(what) { grparts[item==what]$indta }
@@ -246,12 +246,12 @@ fg_scatplot<-function(indata,plotform,type="scatter",datecuts=c(7,66),
         if(use_col("color")) { # Use color first, then symbol
           doi_aesname <- "symbolfactor"
           grparts[item=="symbol",let(style="scatshape",colnm="histcat",indta=TRUE,addscales=TRUE,ncnt=nrow(break_set))]
-          message_if(the$verbose, "scat_ggplot using symbols to denote date of interest categories")
+          message_if(the_fg$verbose, "scat_ggplot using symbols to denote date of interest categories")
         }
         else {
           doi_aesname <- "colfactor"
           grparts[item=="color",let(style="lines",colnm="histcat",indta=TRUE,addscales=TRUE,ncnt=nrow(break_set))]
-          message_if(the$verbose, "scat_ggplot using colors to denote date of interest categories")
+          message_if(the_fg$verbose, "scat_ggplot using colors to denote date of interest categories")
         }
       }
       if(nrow(break_set)>0) {
@@ -293,7 +293,7 @@ fg_scatplot<-function(indata,plotform,type="scatter",datecuts=c(7,66),
         bbox <- as.data.table(bbox)
       }
     }
-    if(length(boundbox)>1 & the$verbose==TRUE) {
+    if(length(boundbox)>1 & the_fg$verbose==TRUE) {
       message("Bounding Boxes ",boundboxtype," gives (x,y)=",paste(round(bbox,4),collapse=" "))}
 
     a3[,inbox:=(between(xx,bbox[[1,1]],bbox[[2,1]]) & between(yy,bbox[[1,2]],bbox[[2,2]]))]
@@ -427,19 +427,20 @@ fg_scatplot<-function(indata,plotform,type="scatter",datecuts=c(7,66),
         regres <-regres[,p.value:=round(p.value,5)][]
       }
       talpha    = ifelse(do_not_fill,0,0.2)
-      if(the$verbose) {   print(summary(lm(tformula,data=a3[,.(x=xx,y=yy)]))) }
+      if(the_fg$verbose) {   print(summary(lm(tformula,data=a3[,.(x=xx,y=yy)]))) }
       if( grepl("one",type)) {
         grparts[item=="alpha",addscales:=FALSE]
         p<-p+geom_smooth(aes(x=xx,y=yy),method=actmethod,formula=tformula,colour="black",alpha=talpha,show.legend=FALSE,inherit.aes=FALSE)
         if(!grepl("noeq",type) & grepl("lm",type)) {
-          legx <- a3[,.(xx=quantile(xx,probs=c(0.1)),yy=quantile(yy,probs=c(0.1+.GRP/10)),labels=lm_eqn(.SD,"xx","yy",
-                            tformula=tformula,rtnstyle=regform))]
+          legx <- a3[,.(xx=quantile(xx,probs=c(0.1),na.rm=T),
+                        yy=quantile(yy,probs=c(0.1+.GRP/10),na.rm=T),
+                        labels=lm_eqn(.SD,"xx","yy",tformula=tformula,rtnstyle=regform))]
           p<-p+geom_label(aes(x=xx,y=yy,label=labels),data=legx,color="black",size=tsize*0.8)
         }
       }
       else {
-        lm_aes <- collect_aes(data.table(nm=rep(firstcat,2),ggaes=c("color","fill"),indta=rep(TRUE,2)))
-        p<-p+lm_aes+geom_smooth(method=actmethod,formula=tformula,alpha=talpha,show.legend=FALSE,data=a3)
+        lm_aes <- collect_aes(data.table(nm=c("xx","yy",rep(firstcat,2)),ggaes=c("x","y","color","fill"),indta=rep(TRUE,4)),exclude="")
+        p<-p+geom_smooth(lm_aes,method=actmethod,formula=tformula,alpha=talpha,show.legend=FALSE,data=a3,inherit.aes = FALSE)
         if(!grepl("noeq",type) & grepl("lm",type)) {
           firstcat <- first_category_nm(grparts)
           legx_x <- 0.2*bbox[[2,1]]+0.8*(bbox[[1,1]])
@@ -616,8 +617,8 @@ make_datecutlabels=function(dta, dtsback=c(7,22),lastonly=FALSE,maxdate=NA_real_
     paste0(as.character(dta$colfactor),",",as.character(tortn))
 }
 
-collect_aes <- function(grparts) {
-  aes_sets <- grparts[!(ggaes=="x") & indta==TRUE]
+collect_aes <- function(grparts,exclude="x") {
+  aes_sets <- grparts[!(ggaes==exclude) & indta==TRUE]
   aes_vals <- lapply(aes_sets$nm, sym)
   names(aes_vals) <-aes_sets$ggaes
   return(eval(as.call(c(quote(aes),aes_vals))))

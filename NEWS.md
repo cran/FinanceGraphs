@@ -1,3 +1,14 @@
+# FinanceGraphs 0.9.0
+
+* fgts_dygraphs: Fixed Juneteenth option expiration
+* fgts_dygraphs: Added fg_RegimeChange event handler
+* fgts_dygraphs: Work around for not yet fixed https://github.com/Rdatatable/data.table/pull/7667
+* fg_eventStudy: Holidays are either NYSE or US Bond market holidays, not just NYSE
+* fg_scatplot: Fixed error with single date breakset
+* fg_scatplot: Fixed aesthetic confusion when both `doi` and `lm` are used
+* Fixed error with integer date classes.
+* Updates dates of interest, including VIX events
+
 # FinanceGraphs 0.8.0
 
 * fgts_dygraphs: y Scaling corrected to include all data
