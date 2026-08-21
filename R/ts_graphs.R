@@ -1,6 +1,7 @@
 #' TIme series in Dygraph form
 #'
 #' @name fgts_dygraph
+#' @title Time series graphs using `dygraphs` package
 #' @description
 #' Plots interactive time series graphs with many options for highlighting key events, regions and customizations.
 #' @usage  fgts_dygraph( indata,
@@ -27,7 +28,7 @@
 #' * `grid,<x,y,both>` specifies which gri lines to show.  Default is "both"
 #' * `norange` turns off date range selector.
 #' @param splitcols,stepcols,hidecols  String or list of data series to show on a second y axis, to be shown as step plots, or to be hidden.
-#' Can also be `TRUE` in which case first series in the data is used Can also be a semicolon separated single string with mutiple series.
+#' Can also be `TRUE` in which case first series in the data is used Can also be a semicolon separated single string with mutiple series. `splitcols` is ignored if only one series is plotted.
 #' @param hilightcols String or list of data series to plot in different style than other series.
 #' @param hilightwidth (Default: 2) relative width of series specified in `hilightcols`
 #' @param hilightstyle (Default: solid).  Line style of series specified in `hilightcols`.
@@ -278,7 +279,7 @@ fgts_dygraph<-function(indata,title="",xlab="",ylab="",roller="default",bg_opts=
       series_dets[t_colnos]$display <- FALSE
     }
 
-    if(!(splitcols[1]==FALSE)) {
+    if(!(splitcols[1]==FALSE) & nrow(series_dets)>1) {
       t_colnos <- match(s(splitcols),series_dets$gpnm,nomatch=1) # Can match more than one
       series_dets[t_colnos]$axis <- "y2"
     }
@@ -297,7 +298,7 @@ fgts_dygraph<-function(indata,title="",xlab="",ylab="",roller="default",bg_opts=
     }
 
     # Now forecasts
-    if(is.data.frame(forecast_ds)) {
+    if(is.data.frame(forecast_ds) && nrow(forecast_ds)>0) {
         dt_colnames['fdate'] <- find_col_bytype(forecast_ds,lubridate::is.instant)
         setcolorder(forecast_ds, dt_colnames[['fdate']])
         fcst_series <- rbindlist(lapply(colnames(forecast_ds),
@@ -471,7 +472,7 @@ fgts_dygraph<-function(indata,title="",xlab="",ylab="",roller="default",bg_opts=
 
     # Events: df (DT_ENTRY,END_DT_ENTRY,text,loc,color,strokePattern)
 
-    if(is.data.frame(event_ds)) {
+    if(is.data.frame(event_ds) && nrow(event_ds)>0) {
         event_ds <- data.table(event_ds)
         # Rename columns smartly, only first two date columns taken
         dtcols <- utils::head(find_col_bytype(event_ds,lubridate::is.instant,firstonly=FALSE),2)
@@ -524,7 +525,7 @@ fgts_dygraph<-function(indata,title="",xlab="",ylab="",roller="default",bg_opts=
       tevents <- DTappend(tevents,h_annos)
     }
 
-    if (is.data.frame(annotation_ds)) { # date,series,text
+    if (is.data.frame(annotation_ds) && nrow(annotation_ds)>0) { # date,series,text
       ds_signature <- sapply(annotation_ds,class)[1:3] == c("Date","character","character")
       annotation_ds <- data.table(annotation_ds)
       if( all(ds_signature)==TRUE ) {

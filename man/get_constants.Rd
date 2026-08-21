@@ -5,7 +5,9 @@
 \alias{fg_get_aesstring}
 \alias{fg_display_colors}
 \alias{fg_print_aes_list}
-\title{Maintain Colors}
+\alias{fg_get_datemap}
+\alias{fg_current_theme}
+\title{Get aesthetic sets used in graphs}
 \usage{
 fg_get_aes(item = "", n_max = NA_integer_, asdataframe = FALSE)
 
@@ -19,6 +21,10 @@ fg_get_aesstring(
 fg_display_colors(item = "")
 
 fg_print_aes_list(grepstr = "")
+
+fg_get_datemap()
+
+fg_current_theme()
 }
 \arguments{
 \item{item}{(Default: "") A grep string for categories desired.}
@@ -44,6 +50,11 @@ fg_print_aes_list(grepstr = "")
 \code{fg_get_aesstring()} takes a column from the \code{data.frame} retrieved by \code{fg_get_aes()}
 \code{fg_print_aes_list()} prints names of aesthetics used internally in FinanceGraph functions.
 \code{fg_display_colors()} Shows a plot with current colors.
+\code{fg_get_datemap()} returns a data.table of all dates and date mappings
+\code{fg_current_theme()} returns the current \code{ggplot2} theme used for scatter plots.
+}
+\details{
+Maintain Colors
 }
 \examples{
 # Data set, String

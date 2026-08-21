@@ -2,12 +2,15 @@
 #' Maintain Colors
 #'
 #' @name fg_get_aes
+#' @title Get aesthetic sets used in graphs
 #' @rdname get_constants
 #' @description
 #' `fg_get_aes()` gets aethestic  `data.frame` for use in graphs.
 #' `fg_get_aesstring()` takes a column from the `data.frame` retrieved by `fg_get_aes()`
 #' `fg_print_aes_list()` prints names of aesthetics used internally in FinanceGraph functions.
 #' `fg_display_colors()` Shows a plot with current colors.
+#' `fg_get_datemap()` returns a data.table of all dates and date mappings
+#' `fg_current_theme()` returns the current `ggplot2` theme used for scatter plots.
 #'
 #' @param item (Default: "") A grep string for categories desired.
 #' @param n_max Maximum number of rows or entries to return.  Required for `Rcolorbrewer` color aesthetics
@@ -106,12 +109,19 @@ fg_print_aes_list <- function(grepstr="") {
   return(kable(rtn))
 }
 
-# Unexported helpers
+#' @rdname get_constants
+#' @export
+fg_get_datemap <- function() {
+  return(dtmap)
+}
 
+#' @rdname get_constants
+#' @export
 fg_current_theme <- function() {
   return(the_fg$curr_theme)
 }
 
+# Unexported helpers
 fg_get_aeslist <- function(item="",toget="value") {
   fgtmp <-fg_get_aes(item)
   return( setNames(fgtmp[[toget]],fgtmp$type) )

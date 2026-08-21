@@ -2,7 +2,7 @@
 % Please edit documentation in R/ts_graphs.R
 \name{fgts_dygraph}
 \alias{fgts_dygraph}
-\title{TIme series in Dygraph form}
+\title{Time series graphs using \code{dygraphs} package}
 \usage{
 fgts_dygraph( indata,
  title = "",  xlab="", ylab = "",  roller = "default",  bg_opts = "hair,both;grid,both",
@@ -38,7 +38,7 @@ change pointer option and grids options.
 }}
 
 \item{splitcols, stepcols, hidecols}{String or list of data series to show on a second y axis, to be shown as step plots, or to be hidden.
-Can also be \code{TRUE} in which case first series in the data is used Can also be a semicolon separated single string with mutiple series.}
+Can also be \code{TRUE} in which case first series in the data is used Can also be a semicolon separated single string with mutiple series. \code{splitcols} is ignored if only one series is plotted.}
 
 \item{hilightcols}{String or list of data series to plot in different style than other series.}
 
@@ -113,6 +113,8 @@ Dygraph \href{https://rstudio.github.io/dygraphs/}{dygraphs} plotting input data
 Plots interactive time series graphs with many options for highlighting key events, regions and customizations.
 }
 \details{
+TIme series in Dygraph form
+
 Input data can either be in wide ('date' ,'series1',...) format or normalized (long) format
 ('date','variable','value') format.  This package infers date columns names from column types and seeks to be as agnostic
 as possible as to column names.
