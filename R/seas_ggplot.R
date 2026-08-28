@@ -72,7 +72,7 @@ fg_seasonalstudy <-function(indta,
   captionlab <- ""
   seasonal_map <- data.table(inttype=s("yr;qtr;wk;mo;immroll;optmo;optqtr"),dtmapvar=s("yr;yrqtr;yrwk;yrmo;rollpd;yrmo;yrqtr"),
                              dtmaptype=c(rep("direct",5),rep("opt",2)))
-  if(is.data.frame(seasonaldateset)) {
+  if(is.data.frame(seasonaldateset) && nrow(seasonaldateset)>0) {
     seasonaldateset <- as.data.table(seasonaldateset)
     idname <- find_col_bytype(seasonaldateset,is.character) %||% "ctr"
     if(is.null( dtname <- find_col_bytype(seasonaldateset,lubridate::is.instant) )) {
@@ -120,7 +120,7 @@ fg_seasonalstudy <-function(indta,
     captionlab = "Older cycles adjusted to match beginning of latest cycle"
   }
   if(normalize=="index") {
-    indta = indta[,fg_value:=100*(fg_value/first(fg_value)-1), by=.(rollpd)]
+    indta = indta[,fg_value:=100*(fg_value/first(fg_value)), by=.(rollpd)]
     captionlab = "Expressed as index from beginning of each period"
   }
   ulast    = indta[,.SD[.N],by=.(rollpd)][,':='(rollsback=.N-.I+1)][,islastpd:=fifelse(rollsback==1,"LAST","--")]
